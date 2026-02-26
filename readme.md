@@ -1,4 +1,4 @@
-# 📈 NASDAQ/S&P 500 Real-time Ticker & Alarm System
+# NASDAQ/S&P 500 Real-time Ticker & Alarm System
 
 라즈베리 파이 5와 C++/Python을 활용하여 미국 나스닥(S&P 500) 지수를 실시간으로 모니터링하고, 7세그먼트 디스플레이와 LED, 부저를 통해 시장 상태를 시각 및 청각적으로 알리는 임베디드 시스템입니다.
 
@@ -9,7 +9,7 @@
 - **개장 알람(Opening Bell)**: 장외 상태에서 장중 상태로 전환되는 시점에 피에조 부저를 통해 오프닝 벨 멜로디를 출력합니다.
 - **백그라운드 자동화**: systemd 서비스를 등록하여 라즈베리 파이 부팅 시 프로그램이 자동으로 실행되고 유지됩니다.
 
-## 🔌 하드웨어 구성 (Wiring)
+## 하드웨어 구성 (Wiring)
 라즈베리 파이 5의 GPIO 핀맵을 기준으로 아래와 같이 연결합니다.
 
 | 컴포넌트 | 기능 | GPIO 핀 (BCM) |
@@ -19,7 +19,7 @@
 | Indicator LED | 상승(RED), 하락(BLUE) | 27, 17 |
 | Piezo Buzzer | 알람 출력 | 12 |
 
-## 💻 소프트웨어 환경 및 설치
+## 소프트웨어 환경 및 설치
 
 ### 1. 요구 사항
 - **OS**: Raspberry Pi OS (Bookworm 이상 권장)
@@ -43,7 +43,7 @@ pip install yfinance pytz
 g++ -o nasdaq_app nasdaq.cpp -lgpiodcpp -lpthread
 ```
 
-## 🚀 실행 방법
+## 실행 방법
 
 ### 수동 실행
 ```bash
@@ -62,7 +62,7 @@ sudo systemctl enable nasdaq-fetch.service nasdaq-display.service
 sudo systemctl start nasdaq-fetch.service nasdaq-display.service
 ```
 
-## 📂 프로젝트 구조
+## 프로젝트 구조
 - `fetch_nasdaq.py`: Yahoo Finance API 연동 및 데이터 가공 스크립트
 - `nasdaq.cpp`: GPIO 제어 및 멀티플렉싱 디스플레이 제어 핵심 로직
 - `sp500.txt`: 두 프로세스 간 데이터 통신을 위한 공유 파일
