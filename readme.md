@@ -70,6 +70,5 @@ sudo systemctl start nasdaq-fetch.service nasdaq-display.service
 - `nasdaq-display.service`: 디스플레이 제어 백그라운드 서비스 설정 파일
 
 ---
-- **Author**: 마현호 (Hyeon-ho Ma)
 - **Affiliation**: 경북대학교 컴퓨터학부 (Kyungpook National University, School of Computer Science and Engineering)
-- **Contact**: akgusgh1234 (GitHub)
+- **Author**: akgusgh1234 (GitHub)
