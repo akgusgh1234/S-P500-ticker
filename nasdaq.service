@@ -1,0 +1,15 @@
+[Unit]
+Description=NASDAQ/S&P 500 Real-time Ticker
+After=network.target
+
+[Service]
+Type=simple
+User=akgusgh1234
+WorkingDirectory=/home/akgusgh1234/Desktop/nasdaq
+ExecStart=/home/akgusgh1234/Desktop/nasdaq/start.sh
+Restart=always
+RestartSec=10
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

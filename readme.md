@@ -47,27 +47,23 @@ g++ -o nasdaq_app nasdaq.cpp -lgpiodcpp -lpthread
 
 ### 수동 실행
 ```bash
-# 1. 데이터 크롤러 실행 (가상환경 활성화 상태)
-python3 fetch_nasdaq.py &
-
-# 2. 디스플레이 컨트롤러 실행
-./nasdaq_app
+./start.sh
 ```
 
 ### 자동 실행 (Systemd 서비스 등록)
-전원 연결 시 자동으로 작동하도록 설정하려면 제공된 `.service` 파일들을 `/etc/systemd/system/` 경로에 복사한 후 아래 명령을 수행합니다.
+전원 연결 시 자동으로 작동하도록 설정하려면 제공된 `nasdaq.service` 파일을 `/etc/systemd/system/` 경로에 복사한 후 아래 명령을 수행합니다.
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable nasdaq-fetch.service nasdaq-display.service
-sudo systemctl start nasdaq-fetch.service nasdaq-display.service
+sudo systemctl enable nasdaq.service
+sudo systemctl start nasdaq.service
 ```
 
 ## 프로젝트 구조
 - `fetch_nasdaq.py`: Yahoo Finance API 연동 및 데이터 가공 스크립트
 - `nasdaq.cpp`: GPIO 제어 및 멀티플렉싱 디스플레이 제어 핵심 로직
 - `sp500.txt`: 두 프로세스 간 데이터 통신을 위한 공유 파일
-- `nasdaq-fetch.service`: 크롤러 백그라운드 서비스 설정 파일
-- `nasdaq-display.service`: 디스플레이 제어 백그라운드 서비스 설정 파일
+- `start.sh`: 파이썬 가상환경 및 C++ 프로그램을 한 번에 켜고 끄는 통합 실행 스크립트
+- `nasdaq.service`: 통합 백그라운드 서비스 설정 파일
 
 ---
 - **Affiliation**: 경북대학교 컴퓨터학부 (Kyungpook National University, School of Computer Science and Engineering)
