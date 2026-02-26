@@ -1,0 +1,23 @@
+# Python Virtual Environments
+.venv/
+nasdaq_env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C++ Compiled Binaries
+nasdaq
+test
+nasdaq_app
+*.o
+*.out
+
+# Real-time / Temporary Data
+sp500.txt
+.lgd-*
+
+# OS specific files
+.DS_Store
+Thumbs.db
